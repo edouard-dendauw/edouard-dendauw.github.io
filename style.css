@@ -62,6 +62,8 @@
    ===================================================== */
 *{ box-sizing:border-box; }
 html,body{ height:100%; }
+/* Always reserve the scrollbar space, so short pages (archive) don't shift sideways */
+html{ scrollbar-gutter: stable; }
 
 body{
     margin:0;
@@ -79,7 +81,38 @@ body{
     line-height:1.55;
 }
 
-a{ color:var(--link); text-decoration:none; }
+/* Hidden visually, still read by screen readers */
+.visually-hidden{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    clip-path:inset(50%);
+    white-space:nowrap;
+}
+
+a{ color:var(--link); background-color:transparent; text-decoration:none; }
+
+/* Skip link: off screen until reached with the keyboard */
+.skipLink{
+    position:absolute;
+    left:8px;
+    top:-100px;
+    z-index:1100;
+    padding:8px 12px;
+    background:var(--card);
+    color:var(--text);
+    border:2px solid var(--link);
+    border-radius:8px;
+}
+.skipLink:focus{ top:8px; }
+
+/* Focus ring for keyboard navigation (contrast > 3:1 in both themes) */
+:focus-visible{
+    outline:2px solid var(--link);
+    outline-offset:2px;
+}
 a:hover{ text-decoration:underline; }
 
 /* =====================================================
@@ -91,6 +124,7 @@ a:hover{ text-decoration:underline; }
     left:0;
     right:0;
     background:var(--header-bg);
+    color:var(--text);
     z-index:1000;
 }
 
@@ -117,7 +151,7 @@ a:hover{ text-decoration:underline; }
     grid-column: 1;
     grid-row: 1;
 }
-.brand__link{ color:var(--text); }
+.brand__link{ color:var(--text); background-color:transparent; }
 .brand__link:hover{ text-decoration:none; }
 
 /* Primary navigation (always on the second header row) */
@@ -158,6 +192,7 @@ a:hover{ text-decoration:underline; }
 }
 .themeBtn:hover{
     background: var(--hover-bg);
+    color: var(--text);
 }
 .themeIcon{
     font-size: 1.05em;
@@ -187,6 +222,7 @@ a:hover{ text-decoration:underline; }
     top: var(--stickyTop);
     height: calc(100vh - var(--stickyTop) - var(--gap));
     background:var(--card);
+    color:var(--text);
     border-radius:var(--radius);
     overflow:auto;
 }
@@ -244,6 +280,7 @@ a:hover{ text-decoration:underline; }
 .affil{
     font-size:.95rem;
     color: var(--affil-dark);
+    background-color: transparent;
 }
 [data-theme="light"] .affil{
     color: var(--affil-light);
@@ -255,10 +292,14 @@ a:hover{ text-decoration:underline; }
 
 .muted{
     color:var(--muted);
+    background-color:transparent;
     font-size:.95rem;
 }
 
 .links{
+    list-style:none;
+    padding:0;
+    margin-bottom:0;
     display:flex;
     gap:10px;
     flex-wrap:wrap;
@@ -298,6 +339,7 @@ a:hover{ text-decoration:underline; }
    ===================================================== */
 .card{
     background:var(--card);
+    color:var(--text);
     border:0;
     border-radius:var(--radius);
     padding:16px;
@@ -318,6 +360,13 @@ a:hover{ text-decoration:underline; }
     margin-left: auto;
     font-weight: normal;
 }
+/* Date linking to the archive: discreet, looks like the plain date */
+a.sectionTitleDate{
+    color:inherit;
+}
+a.sectionTitleDate:hover{
+    text-decoration:underline;
+}
 
 /* Collapsible sections (open by default) */
 .sectionSummary{
@@ -325,6 +374,28 @@ a:hover{ text-decoration:underline; }
     user-select:none;
 }
 .sectionSummary::-webkit-details-marker{ display:none; }
+.sectionSummary h2{
+    margin:0;
+    font-size:inherit;
+}
+
+.sectionSummary::after{
+    content:"";
+    margin-left:auto;
+    align-self:center;
+    width:.45em;
+    height:.45em;
+    border-right:2px solid currentColor;
+    border-bottom:2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform .14s ease-out;
+}
+details.sectionToggle:not([open]) .sectionSummary::after{
+    transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce){
+    .sectionSummary::after{ transition:none; }
+}
 .sectionSummary:focus-visible{
     outline:2px solid var(--link);
     outline-offset:4px;
@@ -374,6 +445,19 @@ details.sectionToggle[open] .sectionBody{
     border-top-color: var(--pill-bg-light);
 }
 
+/* Papers: "Preprints" / "Publications" sub-headings */
+.paperGroup{
+    margin:14px 0 0;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--muted);
+    background-color:transparent;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+}
+.paperGroup + .list li:first-child{
+    margin-top:6px;
+}
 .journal{
     font-style: italic;
 }
@@ -392,6 +476,12 @@ details.sectionToggle[open] .sectionBody{
 }
 .eduMeta{
     margin:0;
+}
+.eduList,
+.teachCourses{
+    list-style:none;
+    margin:0;
+    padding:0;
 }
 .eduItem{
     margin:0;
@@ -417,8 +507,6 @@ details.sectionToggle[open] .sectionBody{
 .photoBox figcaption{
     margin-top: 8px;
     font-size:.9rem;
-}
-.photoBox figcaption span {
     font-style: italic;
 }
 .photoCredit {
@@ -466,6 +554,7 @@ details.sectionToggle[open] .sectionBody{
     text-transform: uppercase;
     letter-spacing: .6px;
     color: var(--muted);
+    background-color: transparent;
     padding-top: 2px;
     display:flex;
     flex-direction:column;
@@ -501,6 +590,7 @@ details.sectionToggle[open] .sectionBody{
 
 .teachType{
     color: var(--muted);
+    background-color: transparent;
     font-size: .9rem;
     margin-left: 6px;
     white-space: nowrap;
@@ -509,6 +599,12 @@ details.sectionToggle[open] .sectionBody{
 /* =====================================================
    FOOTER
    ===================================================== */
+/* Footer sits after <main>: same width as the main layout (both columns) */
+.footer{
+    width: calc(100% - 2 * var(--gap));
+    max-width: calc(1200px - 2 * var(--gap));
+    margin: 0 auto var(--gap);
+}
 .footerGrid{
     display:grid;
     grid-template-columns: 1fr;
@@ -570,8 +666,9 @@ details.sectionToggle[open] .sectionBody{
     margin:0;
     padding:0;
 }
+main:focus{ outline:none; }
 .section, .footer{
-    scroll-margin-top: calc(var(--headerH) + 14px);
+    scroll-margin-top: calc(var(--headerH));
 }
 
 /* =====================================================
@@ -700,5 +797,53 @@ details.sectionToggle[open] .sectionBody{
 
     .grid2 .photoBox figcaption{
         margin-top:8px;
+    }
+
+    /* Footer reflow (no overlap at 320px wide) */
+    .footerTopRow{
+        flex-direction: column;
+        align-items: center;
+    }
+    .footerQuoteInline q span{
+        white-space: normal;
+    }
+}
+/* =====================================================
+   NEWS ARCHIVE PAGE (archive.html)
+   ===================================================== */
+.layoutSingle{
+    grid-template-columns: 1fr;
+}
+.archiveList{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+/* Two columns, no borders: date | text */
+.archiveItem{
+    display:grid;
+    grid-template-columns: 130px 1fr;
+    column-gap: 14px;
+    align-items:start;
+    padding:8px 0;
+}
+.section .archiveDate{
+    margin:0;
+    padding-top:2px;
+    font-size:1.1rem;
+    font-weight:normal;
+    color:var(--text);
+    background-color:transparent;
+}
+.archiveText p{
+    margin:0 0 .5em;
+}
+.archiveText p:last-child{
+    margin-bottom:0;
+}
+@media (max-width: 480px){
+    .archiveItem{
+        grid-template-columns: 1fr;
+        row-gap: 4px;
     }
 }

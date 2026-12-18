@@ -1,2 +1,9 @@
-.DS_Store
-.idea
+# Custom
+#.idea/
+#.DS_Store
+#.bak/
+#.ongoing/
+
+# Ed goes sledgehammer --v
+.*
+.*/

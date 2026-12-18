@@ -1,0 +1,117 @@
+<!--
+  =====================================================
+  NEWS ARCHIVE PAGE
+  Reached by clicking the date of "Latest update" on the main page.
+  To add an entry: copy an <li class="archiveItem"> block to the top of its year.
+  New year: copy a whole <section> block (change the id, aria-labelledby and year).
+  =====================================================
+-->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Ask AI tools not to use this page or its images (see also robots.txt) -->
+    <meta name="robots" content="noai, noimageai" />
+    <!-- EU text and data mining opt-out (Directive 2019/790, art. 4) -->
+    <meta name="tdm-reservation" content="1" />
+    <title>E. Dendauw | News archive</title>
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skipLink" href="#top">Skip to main content</a>
+<!-- ================= HEADER (same as main page, links point back to it) ================= -->
+<header class="header" role="banner">
+    <div class="header__inner">
+        <div class="brand">
+            <a class="brand__link" href="index.html">Edouard DENDAUW</a>
+        </div>
+        <nav class="nav" aria-label="Sections" role="navigation">
+            <a href="index.html#papers">Papers</a>
+            <a href="index.html#datasets">Datasets</a>
+            <a href="index.html#conferences">Conferences</a>
+            <a href="index.html#teaching">Teaching</a>
+            <a href="index.html#education">Education</a>
+            <!-- Only on this page: a link to itself (the joke) -->
+            <a href="archive.html" aria-current="page">Archives</a>
+        </nav>
+
+        <button id="themeToggle" class="themeBtn" type="button">
+            <span class="visually-hidden">Theme:</span>
+            <span class="themeLabel">Dark</span>
+            <span class="themeIcon" aria-hidden="true">☾</span>
+        </button>
+    </div>
+    <div id="headerSpliter"></div>
+</header>
+
+<!-- ================= MAIN CONTENT (no sidebar) ================= -->
+<main class="layout layoutSingle" id="top" role="main" tabindex="-1">
+    <h1 class="visually-hidden">News archive</h1>
+
+    <!-- One section per year, newest first -->
+    <section class="card section" aria-labelledby="year2026">
+        <h2 id="year2026">2026</h2>
+        <ul class="archiveList">
+            <!-- Newest first -->
+            <li class="archiveItem">
+                <h3 class="archiveDate"><time datetime="2026-12-14">14-dec-2026</time></h3>
+                <div class="archiveText">
+                    <p>On 14 December 2026, Johan A. Achard, my office mate for three years during our PhDs, brilliantly defended his thesis,
+                        <cite lang="fr">Découplage décision-action&nbsp;: maintien du choix et préparation de l’action dans les décisions perceptives différées</cite>,
+                        supervised by Mathieu Servant, at the MSHE Ledoux in Besançon, the very same place as mine a year earlier.
+                        A well-deserved title. Congratulations, Johan A. Achard, PhD!
+                    </p>
+                    <p lang="fr">[FR] C’était vraiment super top.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card section" aria-labelledby="year2025">
+        <h2 id="year2025">2025</h2>
+        <ul class="archiveList">
+            <!-- Newest first -->
+            <li class="archiveItem">
+                <h3 class="archiveDate"><time datetime="2025-12-12">12-dec-2025</time></h3>
+                <div class="archiveText">
+                    <p>On 12 December 2025, I defended my PhD thesis at the MSHE Ledoux in Besançon.
+                        I am sincerely grateful to my supervisors, collaborators, and jury members for their guidance and support throughout this work.
+                        The milestone has been reached, yet the research (and coffee consumption) continues.
+                    </p>
+                    <p lang="fr">[FR] Une actualité consacrée à ma thèse, soutenue à la <a href="https://mshe.univ-fcomte.fr/">MSHE Claude Nicolas Ledoux</a> (UAR 3124 CNRS/UMLP), est disponible en ligne.
+                        Vous pouvez la consulter
+                        <a href="https://mshe.univ-fcomte.fr/actualite/recherche/de-la-decision-a-l-action-l-experimentation-au-service-de-la-modelisation">[ ici ]</a>
+                        .</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<!-- ================= FOOTER / CONTACT (same as main page) ================= -->
+<footer class="footer card" id="contact" role="contentinfo">
+    <div class="footerGrid">
+        <div class="footerTopRow muted">
+            <blockquote class="footerQuoteInline">
+                <q>I am inclined to think that scientific discovery is impossible without faith in ideas
+                    which are of a purely speculative kind, and sometimes even quite hazy.</q><br>
+                — Karl Popper (1959). <cite>The Logic of Scientific Discovery</cite>.
+            </blockquote>
+            <a class="toTop" href="#top">Back to top</a>
+        </div>
+        <div class="footerMetaRow muted">
+            <p class="footerLegal">
+                &copy; 2025&ndash;2027 Edouard Dendauw &middot;
+                <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">Content CC BY-NC 4.0</a> &middot;
+                <a href="https://mit-license.org/">Code MIT</a>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="script.js"></script>
+</body>
+</html>
