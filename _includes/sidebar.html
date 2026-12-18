@@ -1,0 +1,52 @@
+<!-- ================= SIDEBAR (shared by all pages except the archive) ================= -->
+<aside class="sidebar">
+    <div class="sidebar__inner">
+        <div class="sidebarPhoto">
+            <img id="avatar" class="avatar" src="{{ '/assets/perso1.png' | relative_url }}" width="1627" height="1903" alt="Edouard Dendauw" />
+        </div>
+
+        <div class="sidebarInfo">
+            <h1 class="name">Edouard Dendauw, PhD</h1>
+
+            <div class="profileText">
+                <p class="role">
+                    Post-doctoral Research Fellow
+                    <span class="roleSub">in Computational Neuroscience</span>
+                </p>
+                <p class="affil">School of Electrical and Electronic Engineering</p>
+                <p class="affil">University College Dublin &nbsp;<span role="img" aria-label="Irish flag">&#x1F1EE;&#x1F1EA;</span></p>
+                <p class="muted">
+                    <a href="mailto:edouard.dendauw@ucd.ie">edouard.dendauw@ucd.ie</a><br>
+                    <a href="mailto:edouard.dendauw@gmail.com">edouard.dendauw@gmail.com</a>
+                </p>
+            </div>
+
+            <ul class="links">
+                <li><a href="https://scholar.google.com/citations?user=-fFeBGEAAAAJ&hl=en">Scholar</a></li>
+                <li><a href="https://orcid.org/0000-0001-9565-3191">ORCID</a></li>
+                <li><a href="https://www.linkedin.com/in/edouard-dendauw-aba451194/">LinkedIn</a></li>
+                <li><a href="https://osf.io/user/br73u">OSF</a></li>
+                <li><a href="https://github.com/edouard-dendauw">GitHub</a></li>
+            </ul>
+        </div>
+        <div class="sidebarHalmos">
+            <span aria-hidden="true">&#x1F381;</span>
+            <span title="halmos">&#x220E;</span>
+        </div>
+    </div>
+</aside>
+
+<!-- Random profile photo on each visit -->
+<script>
+    const images = [
+      "{{ site.baseurl }}/assets/perso1.png",
+      "{{ site.baseurl }}/assets/perso2.png",
+      "{{ site.baseurl }}/assets/perso3.png",
+      "{{ site.baseurl }}/assets/perso4.png",
+      "{{ site.baseurl }}/assets/perso5.png"
+    ];
+
+    const avatar = document.getElementById("avatar");
+    const pick = images[Math.floor(Math.random() * images.length)];
+    avatar.src = pick;
+</script>

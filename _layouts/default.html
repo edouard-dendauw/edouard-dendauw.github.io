@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Ask AI tools not to use this page or its images (see also robots.txt) -->
+    <meta name="robots" content="noai, noimageai" />
+    <!-- EU text and data mining opt-out (Directive 2019/790, art. 4) -->
+    <meta name="tdm-reservation" content="1" />
+    <title>E. Dendauw | {{ page.title }}</title>
+    <link rel="icon" type="image/png" href="{{ '/assets/icon.png' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skipLink" href="#top">Skip to main content</a>
+{% include header.html %}
+
+{%- if page.sidebar == false %}
+<!-- ================= MAIN CONTENT (no sidebar) ================= -->
+<main class="layout layoutSingle" id="top" role="main" tabindex="-1">
+{{ content }}
+</main>
+{%- else %}
+<!-- ================= MAIN LAYOUT ================= -->
+<main class="layout" id="top" role="main" tabindex="-1">
+{% include sidebar.html %}
+    <div class="content">
+{{ content }}
+    </div>
+</main>
+{%- endif %}
+
+{% include footer.html %}
+
+<script src="{{ '/script.js' | relative_url }}"></script>
+</body>
+</html>

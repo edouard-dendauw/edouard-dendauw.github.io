@@ -1,0 +1,24 @@
+<!-- ================= HEADER (shared by all pages) ================= -->
+{%- assign u = page.url -%}
+<header class="header" role="banner">
+    <div class="header__inner">
+        <div class="brand">
+            <a class="brand__link" href="{{ '/' | relative_url }}">Edouard DENDAUW</a>
+        </div>
+        <nav class="nav" aria-label="Main" role="navigation">
+            <a href="{{ '/' | relative_url }}"{% if u == '/' or u == '/index.html' %} aria-current="page"{% endif %}>Research</a>
+            <a href="{{ '/resume.html' | relative_url }}"{% if u == '/resume.html' %} aria-current="page"{% endif %}>Resume</a>
+            {%- if u == '/archive.html' %}
+            <!-- Only on the archive page: a link to itself (the joke) -->
+            <a href="{{ '/archive.html' | relative_url }}" aria-current="page">Archives</a>
+            {%- endif %}
+        </nav>
+
+        <button id="themeToggle" class="themeBtn" type="button">
+            <span class="visually-hidden">Theme:</span>
+            <span class="themeLabel">Dark</span>
+            <span class="themeIcon" aria-hidden="true">☾</span>
+        </button>
+    </div>
+    <div id="headerSpliter"></div>
+</header>

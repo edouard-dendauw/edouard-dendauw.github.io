@@ -7,3 +7,6 @@
 # Ed goes sledgehammer --v
 .*
 .*/
+
+# Jekyll build output (local preview)
+_site/

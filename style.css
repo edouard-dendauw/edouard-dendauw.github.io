@@ -169,6 +169,14 @@ a:hover{ text-decoration:underline; }
 .nav a{
     padding: 2px 6px;
 }
+/* Current page in the menu (visible + announced by screen readers via aria-current) */
+.nav a[aria-current="page"]{
+    color:var(--text);
+    background-color:transparent;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    text-decoration-thickness:2px;
+}
 
 .themeBtn{
     background:transparent;
@@ -345,8 +353,7 @@ a:hover{ text-decoration:underline; }
     padding:16px;
 }
 
-.section h2,
-.sectionSummary{
+.section h2{
     margin:0 0 10px;
     font-size:1.5rem;
     font-weight:700;
@@ -368,51 +375,6 @@ a.sectionTitleDate:hover{
     text-decoration:underline;
 }
 
-/* Collapsible sections (open by default) */
-.sectionSummary{
-    cursor:pointer;
-    user-select:none;
-}
-.sectionSummary::-webkit-details-marker{ display:none; }
-.sectionSummary h2{
-    margin:0;
-    font-size:inherit;
-}
-
-.sectionSummary::after{
-    content:"";
-    margin-left:auto;
-    align-self:center;
-    width:.45em;
-    height:.45em;
-    border-right:2px solid currentColor;
-    border-bottom:2px solid currentColor;
-    transform: rotate(-45deg);
-    transition: transform .14s ease-out;
-}
-details.sectionToggle:not([open]) .sectionSummary::after{
-    transform: rotate(45deg);
-}
-@media (prefers-reduced-motion: reduce){
-    .sectionSummary::after{ transition:none; }
-}
-.sectionSummary:focus-visible{
-    outline:2px solid var(--link);
-    outline-offset:4px;
-    border-radius:6px;
-}
-.sectionBody{ margin: 10px 0; }
-
-details.sectionToggle[open] .sectionBody{
-    animation: sectionOpen .14s ease-out;
-    transform-origin: top;
-}
-
-@keyframes sectionOpen{
-    from{ opacity:0; transform: translateY(-4px); }
-    to{ opacity:1; transform: translateY(0); }
-}
-
 .list{
     margin:0;
     padding-left:0;
@@ -420,11 +382,6 @@ details.sectionToggle[open] .sectionBody{
 }
 .list li{
     margin:12px 0;
-}
-.confNote{
-    margin-top:10px;
-    margin-bottom: 0;
-    font-size:.9rem;
 }
 .confTitle{
     margin:0;
@@ -436,13 +393,26 @@ details.sectionToggle[open] .sectionBody{
     margin-top:2px;
 }
 
-/* Divider between conference entries */
-#conferences .list li + li{
-    border-top: 2px solid var(--pill-bg-dark);
-    padding-top: 12px;
+/* Conferences: society, then one line per year */
+.confList,
+.confYears{
+    list-style:none;
+    margin:0;
+    padding:0;
 }
-[data-theme="light"] #conferences .list li + li{
-    border-top-color: var(--pill-bg-light);
+.confList > li + li{
+    margin-top:12px;
+}
+.section .confSociety{
+    margin:0;
+    font-size:1rem;
+    font-weight:700;
+}
+.confSociety .muted{
+    font-weight:normal;
+}
+.confYears{
+    padding-left:1.2em;
 }
 
 /* Papers: "Preprints" / "Publications" sub-headings */
@@ -478,7 +448,7 @@ details.sectionToggle[open] .sectionBody{
     margin:0;
 }
 .eduList,
-.teachCourses{
+.courseList{
     list-style:none;
     margin:0;
     padding:0;
@@ -509,10 +479,6 @@ details.sectionToggle[open] .sectionBody{
     font-size:.9rem;
     font-style: italic;
 }
-.photoCredit {
-    text-align: right;
-    margin: auto 0 0;
-}
 
 /* =====================================================
    GRIDS
@@ -523,77 +489,12 @@ details.sectionToggle[open] .sectionBody{
     gap:var(--gap);
 }
 
-/* Teaching: grouped by level within year */
-.teachList{
-    list-style:none;
-    padding:0;
-    margin:0;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
+/* Teaching: one line per course */
+.courseList li{
+    margin:4px 0;
 }
-
-.teachYear{
-    display:grid;
-    grid-template-columns: 110px 1fr;
-    column-gap: 14px;
-    align-items:start;
-}
-
-/* Divider between teaching years */
-.teachYear + .teachYear{
-    border-top: 2px solid var(--pill-bg-dark);
-    padding-top: 12px;
-}
-[data-theme="light"] .teachYear + .teachYear{
-    border-top-color: var(--pill-bg-light);
-}
-
-.teachWhen{
-    font-size: .9rem;
-    text-transform: uppercase;
-    letter-spacing: .6px;
-    color: var(--muted);
-    background-color: transparent;
-    padding-top: 2px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    line-height: 1.05;
-    gap:2px;
-}
-.teachDash{
-    line-height: 1;
-}
-
-.teachWhat{
-    display:flex;
-    flex-direction:column;
-    gap:0;
-}
-
-.teachLevel{
-    margin-top: 10px;
-    font-weight: 700;
-    letter-spacing: .2px;
-}
-.teachLevel:first-child{
-    margin-top: 0;
-}
-
-.teachItem{
-    font-size: .95rem;
-    line-height: 1.35;
-    margin: 0;
-    padding: 0;
-}
-
-.teachType{
-    color: var(--muted);
-    background-color: transparent;
-    font-size: .9rem;
-    margin-left: 6px;
-    white-space: nowrap;
+.courseName{
+    font-weight:600;
 }
 
 /* =====================================================
@@ -675,7 +576,6 @@ main:focus{ outline:none; }
    RESPONSIVE
    ===================================================== */
 @media (max-width: 980px){
-    .teachYear{ grid-template-columns: 90px 1fr; }
     .layout{ grid-template-columns:1fr; }
 
     .sidebar{
@@ -756,21 +656,6 @@ main:focus{ outline:none; }
 
 }
 @media (max-width: 480px){
-    .teachYear{
-        grid-template-columns: 1fr;
-        row-gap: 6px;
-    }
-    .teachWhen{
-        text-align:center;
-    }
-    .teachWhen span {
-        display: none;
-    }
-    .teachWhen::before{
-        content: attr(data-range);
-        display:block;
-    }
-
     .sidebar__inner{
         display:flex;
         flex-direction:column;

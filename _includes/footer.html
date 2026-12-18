@@ -1,0 +1,26 @@
+<!-- ================= FOOTER (shared by all pages) =================
+     The quote can be changed per page with "quote" and "quote_by" in the page's front matter. -->
+<footer class="footer card" id="contact" role="contentinfo">
+    <div class="footerGrid">
+        <div class="footerTopRow muted">
+            <blockquote class="footerQuoteInline">
+                {%- if page.quote %}
+                <q>{{ page.quote }}</q><br>
+                — {{ page.quote_by }}
+                {%- else %}
+                <q><span>Research is to see what everybody has seen</span><wbr>
+                    <span> and think what nobody has thought.</span></q><br>
+                — Albert Szent-Györgyi (1957). <cite>Bioenergetics</cite>.
+                {%- endif %}
+            </blockquote>
+            <a class="toTop" href="#top">Back to top</a>
+        </div>
+        <div class="footerMetaRow muted">
+            <p class="footerLegal">
+                &copy; 2025&ndash;2027 Edouard Dendauw &middot;
+                <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">Content CC BY-NC 4.0</a> &middot;
+                <a href="https://mit-license.org/">Code MIT</a>
+            </p>
+        </div>
+    </div>
+</footer>

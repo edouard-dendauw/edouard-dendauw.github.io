@@ -1,95 +1,15 @@
-<!--
-  =====================================================
-  MAIN PORTFOLIO PAGE
-  =====================================================
--->
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Ask AI tools not to use this page or its images (see also robots.txt) -->
-    <meta name="robots" content="noai, noimageai" />
-    <!-- EU text and data mining opt-out (Directive 2019/790, art. 4) -->
-    <meta name="tdm-reservation" content="1" />
-    <title>E. Dendauw | Portfolio</title>
-    <link rel="icon" type="image/png" href="assets/icon.png" />
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skipLink" href="#top">Skip to main content</a>
-<!-- ================= HEADER ================= -->
-<header class="header" role="banner">
-    <div class="header__inner">
-        <div class="brand">
-            <a class="brand__link" href="#top">Edouard DENDAUW</a>
-        </div>
-        <nav class="nav" aria-label="Sections" role="navigation">
-            <a href="#papers">Papers</a>
-            <a href="#datasets">Datasets</a>
-            <a href="#conferences">Conferences</a>
-            <a href="#teaching">Teaching</a>
-            <a href="#education">Education</a>
-        </nav>
-
-        <button id="themeToggle" class="themeBtn" type="button">
-            <span class="visually-hidden">Theme:</span>
-            <span class="themeLabel">Dark</span>
-            <span class="themeIcon" aria-hidden="true">☾</span>
-        </button>
-    </div>
-    <div id="headerSpliter"></div>
-</header>
-
-<!-- ================= MAIN LAYOUT ================= -->
-<main class="layout" id="top" role="main" tabindex="-1">
-    <!-- ================= SIDEBAR ================= -->
-    <aside class="sidebar">
-        <div class="sidebar__inner">
-            <div class="sidebarPhoto">
-                <img id="avatar" class="avatar" src="assets/perso1.png" width="1627" height="1903" alt="Edouard Dendauw" />
-            </div>
-
-            <div class="sidebarInfo">
-                <h1 class="name">Edouard Dendauw, PhD</h1>
-
-                <div class="profileText">
-                    <p class="role">
-                        Post-doctoral Research Fellow
-                        <span class="roleSub">in Computational Neuroscience</span>
-                    </p>
-                    <p class="affil">School of Electrical and Electronic Engineering</p>
-                    <p class="affil">University College Dublin &nbsp;<span role="img" aria-label="Irish flag">&#x1F1EE;&#x1F1EA;</span></p>
-                    <p class="muted">
-                        <a href="mailto:edouard.dendauw@ucd.ie">edouard.dendauw@ucd.ie</a><br>
-                        <a href="mailto:edouard.dendauw@gmail.com">edouard.dendauw@gmail.com</a>
-                    </p>
-                </div>
-
-                <ul class="links">
-                    <li><a href="https://scholar.google.com/citations?user=-fFeBGEAAAAJ&hl=en">Scholar</a></li>
-                    <li><a href="https://orcid.org/0000-0001-9565-3191">ORCID</a></li>
-                    <li><a href="https://www.linkedin.com/in/edouard-dendauw-aba451194/">LinkedIn</a></li>
-                    <li><a href="https://osf.io/user/br73u">OSF</a></li>
-                    <li><a href="https://github.com/edouard-dendauw">GitHub</a></li>
-                </ul>
-            </div>
-            <div class="sidebarHalmos">
-                <span aria-hidden="true">&#x1F381;</span>
-                <span title="halmos">&#x220E;</span>
-            </div>
-        </div>
-    </aside>
-
-    <!-- ================= MAIN CONTENT ================= -->
-    <div class="content">
+---
+layout: default
+title: Research
+---
         <!-- ===== TOP GRID: HIGHLIGHT BOXES ===== -->
         <section class="grid2" aria-label="Top boxes">
             <article class="card section">
-                <h2>Latest update&nbsp;<span aria-hidden="true">&#x1F384;</span><a class="sectionTitleDate" href="archive.html">[ 14-dec-2026 ]<span class="visually-hidden"> (news archive)</span></a></h2>
+                <h2>Latest update&nbsp;<span aria-hidden="true">&#x1F384;</span><a class="sectionTitleDate" href="{{ '/archive.html' | relative_url }}">[ 14-dec-2026 ]<span class="visually-hidden"> (news archive)</span></a></h2>
                 <p>On 14 December 2026, Johan A. Achard, my office mate for three years during our PhDs in Besançon, brilliantly defended his thesis,
                     <cite lang="fr">Découplage décision-action&nbsp;: maintien du choix et préparation de l’action dans les décisions perceptives différées</cite>,
-                    supervised by Mathieu Servant. He defended his thesis at the MSHE C. N. Ledoux in Besançon, France, the very same place as mine a year earlier.<br>
+                    supervised by Mathieu Servant and Thibault Gajdos Preuss. He defended his thesis at the MSHE C. N. Ledoux in Besançon, France,
+                    the very same place as mine a year earlier.<br>
                     Congratulations, Dr. Johan A. Achard! A well-deserved title.
                 </p>
                 <p lang="fr">[FR résumé] C’était vraiment super top.</p>
@@ -100,7 +20,7 @@
                 <!-- When changing the photo, update: img alt (what the photo shows),
                      img width/height, figure aria-label and figcaption (these two must be identical). -->
                 <figure class="photoBox" role="figure" aria-label="Johan A. Achard's thesis defense at MSHE Ledoux, Besançon, France.">
-                    <img src="assets/latest.png" width="4137" height="2795" alt="Johan A. Achard presenting his PhD thesis to the jury">
+                    <img src="{{ '/assets/latest.png' | relative_url }}" width="4137" height="2795" alt="Johan A. Achard presenting his PhD thesis to the jury">
                     <figcaption>Johan A. Achard's thesis defense at MSHE Ledoux, Besançon, France.</figcaption>
                 </figure>
             </article>
@@ -143,9 +63,9 @@
             </ul>
         </section>
 
-        <!-- ===== DATASETS ===== -->
+        <!-- ===== OPEN DATA AND CODE ===== -->
         <section class="card section" id="datasets">
-            <h2>Datasets (3)</h2>
+            <h2>Open data &amp; code (3)</h2>
             <ul class="list">
                 <li>
                     <span class="me">Dendauw, E.</span>, et al. (2026).
@@ -169,199 +89,3 @@
                 </li>
             </ul>
         </section>
-
-        <!-- ===== CONFERENCES ===== -->
-        <details class="card section sectionToggle" id="conferences">
-            <summary class="sectionSummary"><h2>Conferences (4)</h2></summary>
-            <div class="sectionBody">
-                <ul class="list">
-                    <li>
-                        <div class="confTitle">
-                            <strong>1st Annual Meeting of the <a href="https://sites.google.com/view/collectif-cognitif">Collectif Cognitif</a></strong>
-                        </div>
-                        <div class="muted confMeta">Paris, France &middot; 2024 &middot; Poster</div>
-                        <div class="confCite">
-                            <span class="me">E. Dendauw</span>, N. J. Evans, T. Gajdos, &amp; M. Servant.
-                            Deciding with Muscles: an Empirical Test of the Gated Cascade Diffusion Model.
-                        </div>
-                    </li>
-
-                    <li>
-                        <div class="confTitle">
-                            <strong>64th Annual Meeting of the <a href="https://www.psychonomic.org/page/meetings">Psychonomic Society</a></strong>
-                        </div>
-                        <div class="muted confMeta">San Francisco, United States &middot; 2023 &middot; Poster</div>
-                        <div class="confCite">
-                            <span class="me">E. Dendauw</span>, G. D. Logan, N. J. Evans, T. Gajdos, &amp; M. Servant.
-                            An empirical test of the dual-stage dual-threshold evidence accumulation theory for decision making, motor preparation, and motor execution.
-                        </div>
-                    </li>
-                    <li>
-                        <div class="confTitle">
-                            <strong>23rd <a href="https://www.escop.eu/">ESCoP</a> Conference</strong>
-                        </div>
-                        <div class="muted confMeta">Porto, Portugal &middot; 2023 &middot; Poster</div>
-                        <div class="confCite">
-                            <span class="me">E. Dendauw</span>, T. Gajdos, &amp; M. Servant.
-                            Decomposing Decision and Motor Processes Driving Response Bias.
-                        </div>
-                    </li>
-
-                    <li>
-                        <div class="confTitle">
-                            <strong>22nd <a href="https://www.escop.eu/">ESCoP</a> Conference</strong>
-                        </div>
-                        <div class="muted confMeta">Lille, France &middot; 2022 &middot; Poster</div>
-                        <div class="confCite">
-                            <span class="me">E. Dendauw</span>, N. J. Evans, G. D. Gordon, T. Gajdos, &amp; M. Servant.
-                            A dual-stage dual-threshold evidence accumulation theory for decision making, motor preparation, and motor execution.
-                        </div>
-                    </li>
-                </ul>
-                <p class="muted confNote">* <a href="https://www.escop.eu/">ESCoP</a> = European Society for Cognitive Psychology.</p>
-            </div>
-        </details>
-
-        <!-- ===== TEACHING ===== -->
-        <details class="card section sectionToggle" id="teaching">
-            <summary class="sectionSummary"><h2>Teaching (348 h)</h2></summary>
-            <div class="sectionBody">
-                <p class="muted">Department of Psychology, Université Marie et Louis Pasteur, France.</p>
-
-                <ul class="teachList">
-                    <li class="teachYear">
-                        <div class="teachWhen" data-range="2024–2025"><span>2025</span><span class="teachDash">-</span><span>2024</span></div>
-                        <div class="teachWhat">
-                            <div class="teachLevel">Master 1</div>
-                            <ul class="teachCourses">
-                                <li class="teachItem"><span lang="fr">Méthodes et outils</span> <span class="teachType">(Tutorials &middot; 12 h)</span></li>
-                            </ul>
-
-                            <div class="teachLevel">Bachelor 3</div>
-                            <ul class="teachCourses">
-                                <li class="teachItem"><span lang="fr">Évaluation et outils diagnostics</span> <span class="teachType">(Lecture &middot; 8 h)</span></li>
-                                <li class="teachItem"><span lang="fr">Méthodologie et statistiques inférentielles</span> <span class="teachType">(Tutorials &middot; 48 h)</span></li>
-                                <li class="teachItem"><span lang="fr">Neurosciences intégratives</span> <span class="teachType">(Lab &middot; 36 h)</span></li>
-                            </ul>
-
-                            <div class="teachLevel">Bachelor 2</div>
-                            <ul class="teachCourses">
-                                <li class="teachItem"><span lang="fr">Statistiques inférentielles</span> <span class="teachType">(Tutorials &middot; 36 h)</span></li>
-                            </ul>
-
-                            <div class="teachLevel">Bachelor 1</div>
-                            <ul class="teachCourses">
-                                <li class="teachItem"><span lang="fr">Introduction à la psychologie cognitive et neuropsychologie</span> <span class="teachType">(Tutorials &middot; 36 h)</span></li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="teachYear">
-                        <div class="teachWhen" data-range="2023–2024"><span>2024</span><span class="teachDash">-</span><span>2023</span></div>
-                        <div class="teachWhat">
-                            <div class="teachLevel">Bachelor 3</div>
-                            <ul class="teachCourses">
-                                <li class="teachItem"><span lang="fr">Méthodologie et statistiques inférentielles</span> <span class="teachType">(Tutorials &middot; 24 h)</span></li>
-                                <li class="teachItem"><span lang="fr">Neurosciences intégratives</span> <span class="teachType">(Lab &middot; 36 h)</span></li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="teachYear">
-                        <div class="teachWhen" data-range="2022–2023"><span>2023</span><span class="teachDash">-</span><span>2022</span></div>
-                        <div class="teachWhat">
-                            <div class="teachLevel">Bachelor 3</div>
-                            <ul class="teachCourses">
-                                <li class="teachItem"><span lang="fr">Méthodologie et statistiques inférentielles</span> <span class="teachType">(Tutorials &middot; 24 h)</span></li>
-                                <li class="teachItem"><span lang="fr">Neurosciences intégratives</span> <span class="teachType">(Lab &middot; 36 h)</span></li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="teachYear">
-                        <div class="teachWhen" data-range="2021–2022"><span>2022</span><span class="teachDash">-</span><span>2021</span></div>
-                        <div class="teachWhat">
-                            <div class="teachLevel">Bachelor 3</div>
-                            <ul class="teachCourses">
-                                <li class="teachItem"><span lang="fr">Méthodologie et statistiques inférentielles</span> <span class="teachType">(Tutorials &middot; 48 h)</span></li>
-                            </ul>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </details>
-
-        <!-- ===== EDUCATION ===== -->
-        <details class="card section sectionToggle" id="education" open>
-            <summary class="sectionSummary"><h2>Education (PhD)</h2></summary>
-            <div class="sectionBody">
-                <ul class="eduList">
-                    <li class="eduItem">
-                        <div class="confTitle"><strong>PhD</strong> in Psychology</div>
-                        <div class="muted confMeta">Marie et Louis Pasteur University, France &middot; 2021 &ndash; 2025</div>
-                        <div class="confCite">
-                            <span class="me">Dendauw, E.</span> (2025). <em>From choice to action: Toward a unified theory of decision and motor mechanisms</em> (Doctoral dissertation).
-                            <a href="https://theses.fr/s344796">https://theses.fr/s344796</a>
-                        </div>
-                    </li>
-                    <li class="eduItem">
-                        <div><strong>Master's degree</strong> - Cognitive Science for Business</div>
-                        <p class="eduMeta muted">University of Lille, France &middot; 2019 &ndash; 2021</p>
-                    </li>
-
-                    <li class="eduItem">
-                        <div><strong>Bachelor's degree</strong> - Mathematics and Computer Science Applied to the Humanities and Social Sciences</div>
-                        <p class="eduMeta muted">University of Lille, France &middot; 2016 &ndash; 2019</p>
-                    </li>
-                </ul>
-
-                <hr class="subDivider">
-                <ul class="eduList">
-                    <li class="eduItem">
-                        <div><strong>Summer School</strong> - Model-Based Neuroscience and Cognition Summer School</div>
-                        <p class="eduMeta muted">University of Amsterdam, Netherlands &middot; 2024</p>
-                    </li>
-                </ul>
-            </div>
-        </details>
-    </div>
-</main>
-
-<!-- ================= FOOTER / CONTACT ================= -->
-<footer class="footer card" id="contact" role="contentinfo">
-    <div class="footerGrid">
-        <div class="footerTopRow muted">
-            <blockquote class="footerQuoteInline">
-                <q><span>Research is to see what everybody has seen</span><wbr>
-                    <span> and think what nobody has thought.</span></q><br>
-                — Albert Szent-Györgyi (1957). <cite>Bioenergetics</cite>.
-            </blockquote>
-            <a class="toTop" href="#top">Back to top</a>
-        </div>
-        <div class="footerMetaRow muted">
-            <p class="footerLegal">
-                &copy; 2025&ndash;2027 Edouard Dendauw &middot;
-                <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">Content CC BY-NC 4.0</a> &middot;
-                <a href="https://mit-license.org/">Code MIT</a>
-            </p>
-        </div>
-    </div>
-</footer>
-
-<!-- ================= SCRIPTS ================= -->
-<script src="script.js"></script>
-<script>
-    const images = [
-      "assets/perso1.png",
-      "assets/perso2.png",
-      "assets/perso3.png",
-      "assets/perso4.png",
-      "assets/perso5.png"
-    ];
-
-    const avatar = document.getElementById("avatar");
-    const pick = images[Math.floor(Math.random() * images.length)];
-    avatar.src = pick;
-</script>
-</body>
-</html>
